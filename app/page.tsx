@@ -1,5 +1,6 @@
 "use client"
 
+import { useEffect } from "react"
 import Header from "@/components/Header"
 import Hero from "@/components/Hero"
 import Services from "@/components/Services"
@@ -14,18 +15,31 @@ export default function PersonalTrainerSite() {
   const scrollToSection = (sectionId: string) => {
     if (sectionId === "inicio") {
       window.scrollTo({ top: 0, behavior: "smooth" })
+      document.documentElement.scrollTo?.({ top: 0, behavior: "smooth" })
+      if (window.location.hash) {
+        window.history.replaceState(null, "", window.location.pathname)
+      }
       return
     }
+
     const element = document.getElementById(sectionId)
     if (element) {
-      const headerHeight = 64
-      const top = element.getBoundingClientRect().top + window.scrollY - headerHeight
-      window.scrollTo({
-        top: Math.max(0, top),
-        behavior: "smooth",
-      })
+      element.scrollIntoView({ behavior: "smooth", block: "start" })
+      window.history.replaceState(null, "", `#${sectionId}`)
     }
   }
+
+  useEffect(() => {
+    const hash = window.location.hash.replace("#", "")
+    if (hash) {
+      const target = document.getElementById(hash)
+      if (target) {
+        requestAnimationFrame(() => {
+          target.scrollIntoView({ behavior: "smooth", block: "start" })
+        })
+      }
+    }
+  }, [])
 
   const frases = [
     "• Método lapidando Diamantes",
@@ -39,7 +53,7 @@ export default function PersonalTrainerSite() {
   ]
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-black text-white overflow-x-clip">
       <Header scrollToSection={scrollToSection} />
 
       <Hero

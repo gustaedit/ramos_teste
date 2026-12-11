@@ -1,5 +1,6 @@
 "use client"
 
+import type React from "react"
 import { useState, useEffect } from "react"
 import { Menu, X, Instagram, MessageCircle } from "lucide-react"
 import Link from "next/link"
@@ -24,12 +25,12 @@ export default function Header({ scrollToSection }: HeaderProps) {
     const sectionIds = ["inicio", "sobre", "servicos", "contato", "transformations", "precos", "faq"]
 
     const handleScroll = () => {
-      const scrollPosition = window.scrollY + 120
+      const triggerOffset = 140
       let current = "inicio"
 
       for (const id of sectionIds) {
         const el = document.getElementById(id)
-        if (el && el.offsetTop <= scrollPosition) {
+        if (el && el.getBoundingClientRect().top <= triggerOffset) {
           current = id
         }
       }
@@ -51,22 +52,25 @@ export default function Header({ scrollToSection }: HeaderProps) {
     return () => window.removeEventListener("keydown", onKeyDown)
   }, [isMenuOpen])
 
-  const handleNavClick = (id: string) => {
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    e.preventDefault()
     setActiveSection(id)
-    scrollToSection(id)
     setIsMenuOpen(false)
+    requestAnimationFrame(() => {
+      scrollToSection(id)
+    })
   }
 
   return (
     <header className="fixed top-0 w-full z-50 bg-black/90 backdrop-blur-md border-b border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 md:gap-8">
-        <button
-          type="button"
-          onClick={() => handleNavClick("inicio")}
+        <a
+          href="#inicio"
+          onClick={(e) => handleNavClick(e, "inicio")}
           className="text-xl font-bold cursor-pointer font-weezer text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 rounded px-1"
         >
           RAM<span className="text-red-600">O</span>S
-        </button>
+        </a>
 
         <nav
           aria-label="Navegação principal"
@@ -75,10 +79,10 @@ export default function Header({ scrollToSection }: HeaderProps) {
           {navigationItems.map((item) => {
             const isActive = activeSection === item.id
             return (
-              <button
+              <a
                 key={item.id}
-                type="button"
-                onClick={() => handleNavClick(item.id)}
+                href={`#${item.id}`}
+                onClick={(e) => handleNavClick(e, item.id)}
                 className={`relative py-2 cursor-pointer whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 rounded px-1 ${
                   isActive ? "text-red-500 font-semibold" : "text-white/90 hover:text-red-500"
                 }`}
@@ -90,7 +94,7 @@ export default function Header({ scrollToSection }: HeaderProps) {
                     className="absolute inset-x-1 bottom-0.5 h-0.5 bg-red-600 rounded-full"
                   />
                 )}
-              </button>
+              </a>
             )
           })}
           <Link
@@ -145,16 +149,16 @@ export default function Header({ scrollToSection }: HeaderProps) {
           <nav
             id="mobile-navigation"
             aria-label="Menu móvel"
-            className="md:hidden relative z-50 bg-black/95 border-t border-gray-800 shadow-2xl"
+            className="md:hidden relative z-50 bg-black/95 border-t border-gray-800 shadow-2xl max-h-[calc(100dvh-4rem)] overflow-y-auto"
           >
-            <div className="container mx-auto px-4 py-4 space-y-1 font-century">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 space-y-1 font-century">
               {navigationItems.map((item) => {
                 const isActive = activeSection === item.id
                 return (
-                  <button
+                  <a
                     key={item.id}
-                    type="button"
-                    onClick={() => handleNavClick(item.id)}
+                    href={`#${item.id}`}
+                    onClick={(e) => handleNavClick(e, item.id)}
                     className={`flex items-center justify-between w-full min-h-[44px] px-3 rounded-lg text-left transition-colors ${
                       isActive
                         ? "bg-red-600/15 text-red-500 font-semibold"
@@ -162,7 +166,7 @@ export default function Header({ scrollToSection }: HeaderProps) {
                     }`}
                   >
                     <span>{item.label}</span>
-                  </button>
+                  </a>
                 )
               })}
               <Link

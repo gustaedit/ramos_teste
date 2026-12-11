@@ -63,17 +63,15 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 4.5rem;
-    overflow-x: clip;
+    scroll-padding-top: 5rem;
   }
 
   section[id] {
-    scroll-margin-top: 4.5rem;
+    scroll-margin-top: 5rem;
   }
 
   body {
     @apply bg-black text-white font-weezer antialiased;
-    overflow-x: clip;
   }
 }
 

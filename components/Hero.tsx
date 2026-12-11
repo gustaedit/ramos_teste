@@ -18,7 +18,7 @@ export default function Hero({
   return (
     <section
       id="inicio"
-      className="relative w-full min-h-[100dvh] bg-black overflow-hidden flex items-center pt-20 pb-10 sm:pt-24 sm:pb-12 lg:pt-24 lg:pb-0"
+      className="relative w-full min-h-[100dvh] bg-black overflow-hidden flex items-center pt-44 pb-10 sm:pt-52 sm:pb-12 lg:pt-28 lg:pb-8"
     >
       {/* Atmosfera de fundo: preto profundo + iluminação de estúdio vermelha */}
       <div className="absolute inset-0 z-0 pointer-events-none">
@@ -26,14 +26,14 @@ export default function Hero({
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_50%,rgba(220,38,38,0.12),transparent_50%)]" />
       </div>
 
-      {/* Faixa decorativa sutil integrada no canto superior esquerdo */}
-      <div className="absolute top-14 -left-6 sm:top-10 sm:-left-4 lg:top-8 lg:left-0 z-0 w-44 sm:w-64 lg:w-[340px] xl:w-[400px] opacity-25 sm:opacity-35 lg:opacity-45 pointer-events-none select-none">
+      {/* Faixa decorativa no canto superior esquerdo, dimensionada fora da área do texto */}
+      <div className="absolute top-16 -left-2 sm:-left-1 lg:left-0 z-10 w-28 sm:w-36 lg:w-36 xl:w-44 opacity-45 sm:opacity-50 lg:opacity-55 pointer-events-none select-none">
         <Image
           src="/faixa.png"
           alt=""
           aria-hidden="true"
-          width={800}
-          height={800}
+          width={1329}
+          height={1890}
           className="object-contain object-left-top w-full h-auto"
           priority
         />
@@ -43,17 +43,17 @@ export default function Hero({
       <div className="relative z-20 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
           {/* Coluna Esquerda: Marca, Proposta de Valor e Ações */}
-          <div className="lg:col-span-7 flex flex-col items-center text-center lg:items-start lg:text-left">
-            <span className="text-red-500 font-semibold tracking-[0.22em] sm:tracking-[0.28em] text-xs sm:text-sm uppercase mb-3 sm:mb-4 font-century">
+          <div className="lg:col-span-7 lg:pt-24 xl:pt-24 flex flex-col items-center text-center lg:items-start lg:text-left">
+            <span className="text-red-500 font-semibold tracking-[0.14em] sm:tracking-[0.22em] lg:tracking-[0.26em] text-xs sm:text-sm uppercase mb-3 sm:mb-4 font-century max-w-md sm:max-w-none">
               Bem-vindo ao Método Lapidando Diamantes
             </span>
 
-            <div className="relative w-full max-w-[270px] sm:max-w-[390px] md:max-w-[460px] lg:max-w-[520px] xl:max-w-[580px] aspect-[16/5.8] mb-5 sm:mb-6">
+            <div className="relative w-full max-w-[260px] sm:max-w-[380px] md:max-w-[440px] lg:max-w-[500px] xl:max-w-[560px] aspect-[16/5.8] mb-5 sm:mb-6">
               <Image
                 src="/title-logo.png"
                 alt="Team Ramos"
                 fill
-                sizes="(min-width: 1280px) 580px, (min-width: 1024px) 520px, (min-width: 640px) 460px, 270px"
+                sizes="(min-width: 1280px) 560px, (min-width: 1024px) 500px, (min-width: 640px) 440px, 260px"
                 className="object-contain object-center lg:object-left invert brightness-0 saturate-0 contrast-200 drop-shadow-[0_8px_24px_rgba(0,0,0,0.85)]"
                 priority
               />
@@ -66,45 +66,55 @@ export default function Hero({
             {/* Grupo de CTAs */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 sm:gap-4 w-full sm:w-auto mb-8 sm:mb-10">
               <Button
-                type="button"
+                asChild
                 size="lg"
-                onClick={() => scrollToSection("servicos")}
                 className="w-full sm:w-auto min-h-[52px] bg-red-600 hover:bg-red-700 text-white border-none px-8 py-3.5 text-base sm:text-lg uppercase font-bold tracking-wider rounded-xl transition-all duration-200 hover:-translate-y-0.5 shadow-[0_10px_30px_rgba(220,38,38,0.45)] hover:shadow-[0_14px_36px_rgba(220,38,38,0.6)] font-weezer inline-flex items-center justify-center gap-2.5 whitespace-nowrap"
               >
-                <span>{buttonText}</span>
-                <ArrowRight className="w-5 h-5 shrink-0" />
+                <a
+                  href="#servicos"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    scrollToSection("servicos")
+                  }}
+                >
+                  <span>{buttonText}</span>
+                  <ArrowRight className="w-5 h-5 shrink-0" />
+                </a>
               </Button>
 
-              <button
-                type="button"
-                onClick={() => scrollToSection("precos")}
+              <a
+                href="#precos"
+                onClick={(e) => {
+                  e.preventDefault()
+                  scrollToSection("precos")
+                }}
                 className="w-full sm:w-auto min-h-[52px] inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl border border-white/20 hover:border-red-600 bg-white/[0.04] hover:bg-red-600/15 text-white text-sm sm:text-base font-semibold font-century transition-all duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
               >
                 <span>VER PLANOS</span>
                 <ArrowDown className="w-4 h-4 text-red-500 shrink-0" />
-              </button>
+              </a>
             </div>
 
             {/* Credenciais e Especialidades em linha limpa */}
-            <div className="w-full max-w-xl pt-5 border-t border-white/10 grid grid-cols-3 gap-3 sm:gap-6 text-center lg:text-left font-century">
+            <div className="w-full max-w-xl pt-5 border-t border-white/10 grid grid-cols-3 gap-2 sm:gap-6 text-center lg:text-left font-century">
               <div>
-                <p className="text-xs sm:text-sm font-bold text-white">Treino Feminino</p>
-                <p className="text-[11px] sm:text-xs text-gray-400 mt-0.5">Foco em resultado</p>
+                <p className="text-[11px] sm:text-sm font-bold text-white leading-tight">Treino Feminino</p>
+                <p className="text-[10px] sm:text-xs text-gray-400 mt-1">Foco em resultado</p>
               </div>
-              <div className="border-x border-white/10 px-2 sm:px-4">
-                <p className="text-xs sm:text-sm font-bold text-white">100% Online</p>
-                <p className="text-[11px] sm:text-xs text-gray-400 mt-0.5">Suporte diário</p>
+              <div className="border-x border-white/10 px-1.5 sm:px-4">
+                <p className="text-[11px] sm:text-sm font-bold text-white leading-tight">100% Online</p>
+                <p className="text-[10px] sm:text-xs text-gray-400 mt-1">Suporte diário</p>
               </div>
               <div>
-                <p className="text-xs sm:text-sm font-bold text-white tabular-nums">CREF 18177-G</p>
-                <p className="text-[11px] sm:text-xs text-gray-400 mt-0.5">Yago Ramos</p>
+                <p className="text-[11px] sm:text-sm font-bold text-white tabular-nums leading-tight">CREF 18177-G</p>
+                <p className="text-[10px] sm:text-xs text-gray-400 mt-1">Yago Ramos</p>
               </div>
             </div>
           </div>
 
           {/* Coluna Direita: Palco do Treinador (visível em todos os tamanhos) */}
           <div className="lg:col-span-5 relative flex items-end justify-center lg:justify-end">
-            <div className="relative w-full max-w-[300px] sm:max-w-[360px] lg:max-w-none h-[330px] sm:h-[410px] lg:h-[560px] xl:h-[620px] flex items-end justify-center overflow-hidden rounded-3xl lg:rounded-none">
+            <div className="relative w-full max-w-[280px] sm:max-w-[350px] lg:max-w-none h-[290px] sm:h-[380px] lg:h-[520px] xl:h-[580px] flex items-end justify-center overflow-hidden rounded-3xl lg:rounded-none">
               {/* Elemento gráfico vermelho inclinado contido no palco */}
               <div
                 aria-hidden="true"
@@ -122,7 +132,7 @@ export default function Hero({
                   src="/trainer-crossed-arms.png"
                   alt="Yago Ramos — Personal Trainer Team Ramos"
                   fill
-                  sizes="(min-width: 1280px) 480px, (min-width: 1024px) 420px, (min-width: 640px) 360px, 300px"
+                  sizes="(min-width: 1280px) 480px, (min-width: 1024px) 420px, (min-width: 640px) 350px, 280px"
                   className="object-contain object-bottom"
                   priority
                 />

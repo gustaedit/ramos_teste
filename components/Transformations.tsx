@@ -209,46 +209,48 @@ export default function Transformations({ scrollToSection }: TransformationsProp
         </div>
 
         {/* Avatares estilo Instagram Stories */}
-        <div
-          className="flex justify-center items-center gap-4 sm:gap-6 mb-8 sm:mb-10 overflow-x-auto no-scrollbar py-1"
-          role="tablist"
-          aria-label="Stories das alunas"
-        >
-          {studentStories.map((story, idx) => {
-            const isActive = idx === currentIndex
-            return (
-              <button
-                key={story.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => selectStory(idx)}
-                className="flex flex-col items-center gap-2 group shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded-xl p-1"
-              >
-                <div
-                  className={`p-[3px] rounded-full transition-transform duration-200 ${
-                    isActive
-                      ? "bg-gradient-to-tr from-red-600 via-red-500 to-yellow-400 scale-105"
-                      : "bg-gray-700 group-hover:bg-red-600/70"
-                  }`}
+        <div className="mb-8 sm:mb-10 overflow-x-auto no-scrollbar py-1">
+          <div
+            className="flex items-center gap-3.5 sm:gap-6 w-max mx-auto px-2"
+            role="tablist"
+            aria-label="Stories das alunas"
+          >
+            {studentStories.map((story, idx) => {
+              const isActive = idx === currentIndex
+              return (
+                <button
+                  key={story.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => selectStory(idx)}
+                  className="flex flex-col items-center gap-2 group shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded-xl p-1"
                 >
-                  <div className="p-[2px] rounded-full bg-zinc-900">
-                    <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden">
-                      <img
-                        src={story.image}
-                        alt={story.name}
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover"
-                      />
+                  <div
+                    className={`p-[3px] rounded-full transition-transform duration-200 ${
+                      isActive
+                        ? "bg-gradient-to-tr from-red-600 via-red-500 to-yellow-400 scale-105"
+                        : "bg-gray-700 group-hover:bg-red-600/70"
+                    }`}
+                  >
+                    <div className="p-[2px] rounded-full bg-zinc-900">
+                      <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden">
+                        <img
+                          src={story.image}
+                          alt={story.name}
+                          referrerPolicy="no-referrer"
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
                     </div>
                   </div>
-                </div>
-                <span className={`text-xs font-century ${isActive ? "text-white font-semibold" : "text-gray-400"}`}>
-                  {story.firstName}
-                </span>
-              </button>
-            )
-          })}
+                  <span className={`text-xs font-century ${isActive ? "text-white font-semibold" : "text-gray-400"}`}>
+                    {story.firstName}
+                  </span>
+                </button>
+              )
+            })}
+          </div>
         </div>
 
         {/* Player Stories 9:16 */}

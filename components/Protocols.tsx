@@ -117,7 +117,7 @@ export default function Protocols() {
                     type="button"
                     onClick={() => handleCopy(protocol.name, protocol.whatsappText)}
                     aria-live="polite"
-                    className="w-full min-h-[42px] inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-gray-200 hover:border-red-500 hover:bg-red-50/60 text-xs sm:text-sm font-semibold text-gray-700 hover:text-red-600 transition-colors font-century whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
+                    className="w-full min-h-[42px] inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-gray-200 hover:border-red-500 hover:bg-red-50/60 text-xs sm:text-sm font-semibold text-gray-700 hover:text-red-600 transition-colors font-century text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
                   >
                     {isCopied ? <Check className="w-4 h-4 text-green-600" /> : <Copy className="w-4 h-4" />}
                     <span>{isCopied ? "Mensagem e WhatsApp copiados!" : "Copiar mensagem de interesse"}</span>

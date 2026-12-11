@@ -52,14 +52,17 @@ export default function Footer({ scrollToSection }: FooterProps) {
             <h4 className="font-bold mb-4 heading-secondary text-white">Links</h4>
             <div className="flex flex-col items-start space-y-1 text-gray-400">
               {navigationItems.map((item) => (
-                <button
+                <a
                   key={item.id}
-                  type="button"
-                  onClick={() => scrollToSection(item.id)}
+                  href={`#${item.id}`}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    scrollToSection(item.id)
+                  }}
                   className="min-h-[36px] inline-flex items-center hover:text-red-500 transition-colors font-century text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 rounded"
                 >
                   {item.label}
-                </button>
+                </a>
               ))}
               <Link
                 href="/loja"
