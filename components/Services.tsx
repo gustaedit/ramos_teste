@@ -90,7 +90,7 @@ export default function Services({ scrollToSection }: ServicesProps) {
               onClick={() => scrollToSection("precos")}
               className="min-h-[48px] bg-red-600 hover:bg-red-700 text-white px-8 py-3.5 rounded-xl font-semibold font-century inline-flex items-center justify-center gap-2 transition-all hover:scale-[1.02] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
             >
-              <span>VER PROTOCOLOS E PLANOS</span>
+              <span>VER PLANO ONLINE</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>

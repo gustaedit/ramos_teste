@@ -2,7 +2,7 @@
 
 import type React from "react"
 import { useState, useEffect } from "react"
-import { Menu, X, Instagram, MessageCircle } from "lucide-react"
+import { Menu, X, Instagram, MessageCircle, ShoppingBag, ChevronRight } from "lucide-react"
 import Link from "next/link"
 
 interface HeaderProps {
@@ -15,6 +15,16 @@ const navigationItems = [
   { label: "Serviços", id: "servicos" },
   { label: "Contato", id: "contato" },
   { label: "Planos", id: "precos" },
+]
+
+const mobileSidebarSections = [
+  { label: "Home", id: "inicio" },
+  { label: "Sobre mim", id: "sobre" },
+  { label: "Serviços", id: "servicos" },
+  { label: "Contato", id: "contato" },
+  { label: "Resultados", id: "transformations" },
+  { label: "Plano Online", id: "precos" },
+  { label: "FAQ", id: "faq" },
 ]
 
 export default function Header({ scrollToSection }: HeaderProps) {
@@ -45,162 +55,215 @@ export default function Header({ scrollToSection }: HeaderProps) {
 
   useEffect(() => {
     if (!isMenuOpen) return
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setIsMenuOpen(false)
     }
+    const onResize = () => {
+      if (window.innerWidth >= 768) setIsMenuOpen(false)
+    }
+
     window.addEventListener("keydown", onKeyDown)
-    return () => window.removeEventListener("keydown", onKeyDown)
+    window.addEventListener("resize", onResize)
+
+    return () => {
+      window.removeEventListener("keydown", onKeyDown)
+      window.removeEventListener("resize", onResize)
+    }
   }, [isMenuOpen])
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault()
     setActiveSection(id)
     setIsMenuOpen(false)
-    requestAnimationFrame(() => {
-      scrollToSection(id)
-    })
+    scrollToSection(id)
   }
 
   return (
-    <header className="fixed top-0 w-full z-50 bg-black/90 backdrop-blur-md border-b border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 md:gap-8">
-        <a
-          href="#inicio"
-          onClick={(e) => handleNavClick(e, "inicio")}
-          className="text-xl font-bold cursor-pointer font-weezer text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 rounded px-1"
-        >
-          RAM<span className="text-red-600">O</span>S
-        </a>
-
-        <nav
-          aria-label="Navegação principal"
-          className="hidden md:flex items-center gap-4 lg:gap-7 text-sm font-century"
-        >
-          {navigationItems.map((item) => {
-            const isActive = activeSection === item.id
-            return (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                onClick={(e) => handleNavClick(e, item.id)}
-                className={`relative py-2 cursor-pointer whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 rounded px-1 ${
-                  isActive ? "text-red-500 font-semibold" : "text-white/90 hover:text-red-500"
-                }`}
-              >
-                {item.label}
-                {isActive && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-1 bottom-0.5 h-0.5 bg-red-600 rounded-full"
-                  />
-                )}
-              </a>
-            )
-          })}
-          <Link
-            href="/loja"
-            className="py-2 text-white/90 hover:text-red-500 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 rounded px-1"
-          >
-            Loja
-          </Link>
-        </nav>
-
-        <div className="hidden md:flex items-center gap-3 shrink-0">
+    <>
+      <header className="fixed top-0 inset-x-0 h-16 z-50 bg-black/95 backdrop-blur-md border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-4 md:gap-8">
           <a
-            href="https://www.instagram.com/teamramos94/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Instagram Team Ramos"
-            className="w-9 h-9 border-2 border-red-600 rounded-full flex items-center justify-center cursor-pointer hover:bg-red-600 hover:text-white text-red-600 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+            href="#inicio"
+            onClick={(e) => handleNavClick(e, "inicio")}
+            className="text-xl font-bold cursor-pointer font-weezer text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 rounded px-1"
           >
-            <Instagram className="w-4 h-4" />
+            RAM<span className="text-red-600">O</span>S
           </a>
-          <a
-            href="https://wa.me/557181751951"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="WhatsApp Team Ramos"
-            className="w-9 h-9 border-2 border-red-600 rounded-full flex items-center justify-center cursor-pointer hover:bg-red-600 hover:text-white text-red-600 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+
+          <nav
+            aria-label="Navegação principal"
+            className="hidden md:flex items-center gap-4 lg:gap-7 text-sm font-century"
           >
-            <MessageCircle className="w-4 h-4" />
-          </a>
+            {navigationItems.map((item) => {
+              const isActive = activeSection === item.id
+              return (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  onClick={(e) => handleNavClick(e, item.id)}
+                  className={`relative py-2 cursor-pointer whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 rounded px-1 ${
+                    isActive ? "text-red-500 font-semibold" : "text-white/90 hover:text-red-500"
+                  }`}
+                >
+                  {item.label}
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-1 bottom-0.5 h-0.5 bg-red-600 rounded-full"
+                    />
+                  )}
+                </a>
+              )
+            })}
+            <Link
+              href="/loja"
+              className="py-2 text-white/90 hover:text-red-500 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 rounded px-1"
+            >
+              Loja
+            </Link>
+          </nav>
+
+          <div className="hidden md:flex items-center gap-3 shrink-0">
+            <a
+              href="https://www.instagram.com/teamramos94/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram Team Ramos"
+              className="w-9 h-9 border-2 border-red-600 rounded-full flex items-center justify-center cursor-pointer hover:bg-red-600 hover:text-white text-red-600 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+            >
+              <Instagram className="w-4 h-4" />
+            </a>
+            <a
+              href="https://wa.me/557181751951"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp Team Ramos"
+              className="w-9 h-9 border-2 border-red-600 rounded-full flex items-center justify-center cursor-pointer hover:bg-red-600 hover:text-white text-red-600 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+            >
+              <MessageCircle className="w-4 h-4" />
+            </a>
+          </div>
+
+          <button
+            type="button"
+            onClick={(e) => {
+              e.preventDefault()
+              e.stopPropagation()
+              setIsMenuOpen((prev) => !prev)
+            }}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-navigation"
+            aria-label={isMenuOpen ? "Fechar menu" : "Abrir menu"}
+            className="md:hidden relative z-10 min-w-[44px] min-h-[44px] inline-flex items-center justify-center border border-white/15 bg-white/[0.04] hover:border-red-600/70 text-white hover:text-red-500 active:bg-white/10 transition-colors rounded-lg cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
+          >
+            {isMenuOpen ? (
+              <X className="w-6 h-6 pointer-events-none" />
+            ) : (
+              <Menu className="w-6 h-6 pointer-events-none" />
+            )}
+          </button>
         </div>
+      </header>
 
-        <button
-          type="button"
-          onClick={() => setIsMenuOpen((prev) => !prev)}
-          aria-expanded={isMenuOpen}
-          aria-controls="mobile-navigation"
-          aria-label={isMenuOpen ? "Fechar menu" : "Abrir menu"}
-          className="md:hidden min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-white hover:text-red-500 transition-colors rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
-        >
-          {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
-      </div>
-
-      {/* Mobile Navigation Drawer */}
       {isMenuOpen && (
         <>
+          {/* Fundo escuro da barra lateral */}
           <div
-            className="md:hidden fixed inset-0 top-16 bg-black/70 backdrop-blur-xs z-40"
             onClick={() => setIsMenuOpen(false)}
             aria-hidden="true"
+            style={{ position: "fixed", inset: 0, zIndex: 9998 }}
+            className="md:hidden bg-black/75 backdrop-blur-sm"
           />
-          <nav
+
+          {/* Barra lateral móvel fixa à direita */}
+          <aside
             id="mobile-navigation"
-            aria-label="Menu móvel"
-            className="md:hidden relative z-50 bg-black/95 border-t border-gray-800 shadow-2xl max-h-[calc(100dvh-4rem)] overflow-y-auto"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu lateral de navegação"
+            style={{
+              position: "fixed",
+              top: 0,
+              right: 0,
+              bottom: 0,
+              width: "min(300px, 85vw)",
+              zIndex: 9999,
+            }}
+            className="md:hidden bg-zinc-950 border-l border-white/15 shadow-2xl flex flex-col animate-slide-in-right"
           >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 space-y-1 font-century">
-              {navigationItems.map((item) => {
+            <div className="h-16 px-5 border-b border-white/10 flex items-center justify-between shrink-0">
+              <span className="text-lg font-bold font-weezer text-white">
+                RAM<span className="text-red-600">O</span>S
+              </span>
+              <button
+                type="button"
+                onClick={() => setIsMenuOpen(false)}
+                aria-label="Fechar menu"
+                className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-gray-300 hover:text-white rounded-lg hover:bg-white/5 transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
+              >
+                <X className="w-5 h-5 pointer-events-none" />
+              </button>
+            </div>
+
+            <nav aria-label="Seções do site" className="flex-1 overflow-y-auto px-4 py-4 space-y-1 font-century">
+              {mobileSidebarSections.map((item) => {
                 const isActive = activeSection === item.id
                 return (
                   <a
                     key={item.id}
                     href={`#${item.id}`}
                     onClick={(e) => handleNavClick(e, item.id)}
-                    className={`flex items-center justify-between w-full min-h-[44px] px-3 rounded-lg text-left transition-colors ${
+                    className={`flex items-center justify-between w-full min-h-[44px] px-3.5 rounded-xl text-left transition-colors ${
                       isActive
-                        ? "bg-red-600/15 text-red-500 font-semibold"
-                        : "text-white hover:bg-white/5 hover:text-red-500"
+                        ? "bg-red-600/15 text-red-500 font-semibold border border-red-600/30"
+                        : "text-white hover:bg-white/5 hover:text-red-400"
                     }`}
                   >
                     <span>{item.label}</span>
+                    <ChevronRight className="w-4 h-4 opacity-60 shrink-0" />
                   </a>
                 )
               })}
-              <Link
-                href="/loja"
-                className="flex items-center w-full min-h-[44px] px-3 rounded-lg text-white hover:bg-white/5 hover:text-red-500 transition-colors"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Loja Team Ramos
-              </Link>
 
-              <div className="flex items-center gap-3 pt-4 mt-3 border-t border-gray-800">
-                <a
-                  href="https://www.instagram.com/teamramos94/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 min-h-[44px] border-2 border-red-600 rounded-lg inline-flex items-center justify-center gap-2 text-sm font-semibold text-white hover:bg-red-600 transition-colors"
+              <div className="pt-2">
+                <Link
+                  href="/loja"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="flex items-center justify-between w-full min-h-[48px] px-3.5 rounded-xl bg-red-600/15 border border-red-600/50 text-white hover:bg-red-600/25 hover:border-red-500 transition-colors font-semibold"
                 >
-                  <Instagram className="w-4 h-4" />
-                  <span>Instagram</span>
-                </a>
+                  <span className="inline-flex items-center gap-2.5">
+                    <ShoppingBag className="w-4 h-4 text-red-500 shrink-0" />
+                    <span>Loja Team Ramos</span>
+                  </span>
+                  <ChevronRight className="w-4 h-4 text-red-500 shrink-0" />
+                </Link>
+              </div>
+
+              <div className="pt-5 mt-3 border-t border-white/10 space-y-2.5">
                 <a
                   href="https://wa.me/557181751951"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 min-h-[44px] bg-red-600 hover:bg-red-700 rounded-lg inline-flex items-center justify-center gap-2 text-sm font-semibold text-white transition-colors"
+                  className="w-full min-h-[46px] bg-red-600 hover:bg-red-700 rounded-xl inline-flex items-center justify-center gap-2 text-sm font-semibold text-white transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>WhatsApp</span>
                 </a>
+                <a
+                  href="https://www.instagram.com/teamramos94/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full min-h-[46px] border border-red-600/80 hover:bg-red-600/15 rounded-xl inline-flex items-center justify-center gap-2 text-sm font-semibold text-white transition-colors"
+                >
+                  <Instagram className="w-4 h-4 text-red-500" />
+                  <span>Instagram</span>
+                </a>
               </div>
-            </div>
-          </nav>
+            </nav>
+          </aside>
         </>
       )}
-    </header>
+    </>
   )
 }

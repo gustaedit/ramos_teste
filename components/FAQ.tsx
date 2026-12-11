@@ -1,11 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Plus, MessageCircle } from "lucide-react"
-
-interface FAQProps {
-  scrollToSection?: (sectionId: string) => void
-}
+import { Plus } from "lucide-react"
 
 const faqItems = [
   {
@@ -30,8 +26,12 @@ const faqItems = [
   },
 ]
 
-export default function FAQ({ scrollToSection }: FAQProps) {
+export default function FAQ() {
   const [openFaq, setOpenFaq] = useState<number | null>(null)
+
+  const toggleFaq = (index: number) => {
+    setOpenFaq((prev) => (prev === index ? null : index))
+  }
 
   return (
     <section id="faq" className="py-16 sm:py-20 bg-gray-900">
@@ -44,27 +44,33 @@ export default function FAQ({ scrollToSection }: FAQProps) {
         <div className="max-w-4xl mx-auto space-y-4">
           {faqItems.map((item, index) => {
             const isOpen = openFaq === index
+            const answerId = `faq-answer-${index}`
             return (
               <div key={item.question} className="rounded-lg overflow-hidden border border-gray-800 bg-gray-800">
                 <button
                   type="button"
                   aria-expanded={isOpen}
-                  onClick={() => setOpenFaq(isOpen ? null : index)}
-                  className="w-full min-h-[58px] text-left p-4 sm:p-6 bg-gray-800 flex items-center justify-between gap-4 hover:bg-gray-700/80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
+                  aria-controls={answerId}
+                  onClick={() => toggleFaq(index)}
+                  className="w-full min-h-[58px] text-left p-4 sm:p-6 bg-gray-800 flex items-center justify-between gap-4 hover:bg-gray-700/80 transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
                 >
                   <span className="font-semibold heading-secondary text-white text-base sm:text-lg">
                     {item.question}
                   </span>
-                  <div
-                    className={`shrink-0 transform transition-transform duration-200 ${
-                      isOpen ? "rotate-45 text-red-500" : "rotate-0 text-white"
+                  <span
+                    aria-hidden="true"
+                    className={`shrink-0 w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 pointer-events-none ${
+                      isOpen ? "rotate-45 bg-red-600/20 text-red-500" : "rotate-0 bg-white/5 text-white"
                     }`}
                   >
                     <Plus className="w-5 h-5" />
-                  </div>
+                  </span>
                 </button>
                 {isOpen && (
-                  <div className="p-4 sm:p-6 pt-2 sm:pt-3 bg-gray-800/70 border-t border-gray-700/70">
+                  <div
+                    id={answerId}
+                    className="px-4 sm:px-6 py-4 sm:py-5 bg-zinc-900/90 border-t border-red-600/30"
+                  >
                     <p className="text-gray-200 text-sm sm:text-base leading-relaxed font-century">{item.answer}</p>
                   </div>
                 )}
@@ -73,28 +79,8 @@ export default function FAQ({ scrollToSection }: FAQProps) {
           })}
         </div>
 
-        <div className="text-center mt-12 sm:mt-16 space-y-5">
+        <div className="text-center mt-12 sm:mt-16">
           <p className="text-base sm:text-lg text-gray-300 font-century">Melhore sua saúde e seus resultados</p>
-          <div className="flex flex-col sm:flex-row justify-center items-stretch sm:items-center gap-3 max-w-xs sm:max-w-none mx-auto">
-            <a
-              href="https://wa.me/557181751951?text=Ol%C3%A1%20Yago!%20Tenho%20uma%20d%C3%BAvida%20sobre%20a%20consultoria."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-[46px] bg-red-600 hover:bg-red-700 text-white px-7 py-3 rounded-xl font-semibold font-century inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
-            >
-              <MessageCircle className="w-4 h-4" />
-              <span>Tirar Dúvidas no WhatsApp</span>
-            </a>
-            {scrollToSection && (
-              <button
-                type="button"
-                onClick={() => scrollToSection("precos")}
-                className="min-h-[46px] border-2 border-red-600 hover:bg-red-600 text-white px-7 py-3 rounded-xl font-semibold font-century inline-flex items-center justify-center transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
-              >
-                Ver Planos
-              </button>
-            )}
-          </div>
         </div>
       </div>
     </section>

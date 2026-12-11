@@ -58,7 +58,7 @@ export default function PersonalTrainerSite() {
 
       <Hero
         scrollToSection={scrollToSection}
-        subtitle="Transforme seu corpo e mente com o método lapidando diamantes"
+        subtitle="Treino individual montado para a sua rotina pelo Método Lapidando Diamantes, com acompanhamento direto pelo WhatsApp."
         buttonText="COMEÇAR AGORA"
       />
 
@@ -80,7 +80,7 @@ export default function PersonalTrainerSite() {
       <Contact />
       <Transformations scrollToSection={scrollToSection} />
       <Protocols />
-      <FAQ scrollToSection={scrollToSection} />
+      <FAQ />
       <Footer scrollToSection={scrollToSection} />
     </div>
   )
